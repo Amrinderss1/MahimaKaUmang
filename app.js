@@ -112,13 +112,12 @@
     highlightFallback.hidden = false;
   });
 
-  // Pause background melody if the keepsake reel plays
-  const reelVideo = document.querySelector(".reel-video");
-  if (reelVideo) {
-    reelVideo.addEventListener("play", () => {
+  // Pause background melody whenever any keepsake/gallery video plays
+  document.querySelectorAll("video").forEach((vid) => {
+    vid.addEventListener("play", () => {
       if (isMusicPlaying) stopMusic();
     });
-  }
+  });
 
   // ==================== WATCHED PROGRESS TRACKER ====================
   const STORAGE_KEY = "mahima_watched_letters_v1";

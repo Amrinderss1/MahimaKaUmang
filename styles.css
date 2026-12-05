@@ -837,6 +837,19 @@ body {
   background: #1c1510;
 }
 
+.dance-spotlight-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 340px));
+  justify-content: center;
+  gap: 28px;
+  margin-top: 30px;
+}
+
+.dance-spotlight-card img,
+.dance-spotlight-card .gallery-video {
+  height: 310px;
+}
+
 .note-card {
   position: relative;
   background: #fffdf8;
