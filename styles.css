@@ -839,9 +839,9 @@ body {
 
 .dance-spotlight-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 340px));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 310px));
   justify-content: center;
-  gap: 28px;
+  gap: 26px;
   margin-top: 30px;
 }
 
