@@ -6,13 +6,13 @@ window.SURPRISE_CONFIG = {
   brideName: "Mahima",
   groomName: "Umang",
   weddingDate: "03 December 2026",
-  heroSubtitle: "From your tribe of 7 favorite humans — every laugh, memory & blessing, wrapped in one keepsake.",
+  heroSubtitle: "From your favorite humans — every laugh, memory & blessing, wrapped in one keepsake.",
   highlightVideo: {
-    title: "The Highlight Reel — 7 Friends, 1 Story",
+    title: "The Highlight Reel — Your Friends, 1 Story",
     subtitle: "Grab tissues first. Here are our favorite moments stitched together just for you.",
     src: "videos/highlight_tribute.mp4",
     poster: "assets/wedding_stage.jpg",
-    durationLabel: "3:36"
+    durationLabel: "4:08"
   },
   friends: [
     {
@@ -96,6 +96,19 @@ window.SURPRISE_CONFIG = {
     {
       id: "friend-7",
       number: "07",
+      name: "Manish",
+      relation: "Years-Long Bro & Mukai Chowk Squad",
+      duration: "1:16",
+      tapeColor: "lavender",
+      tilt: "1.7deg",
+      quote: "Seen you from rock bottom to this smile with Umang — you finally got the one you deserved!",
+      fullNote: "From TCS memes and Mukai Chowk masti to watching my bro become someone's bride — sorry I couldn't make the ceremony, dil se always here for you both!",
+      videoSrc: "videos/friend_7.mp4",
+      thumbnail: "videos/thumb_7.jpg"
+    },
+    {
+      id: "friend-8",
+      number: "08",
       name: "Amrinder",
       relation: "Param Mitra & Fire Brigade",
       duration: "2:21",
@@ -103,8 +116,8 @@ window.SURPRISE_CONFIG = {
       tilt: "-1.2deg",
       quote: "Started with a fight, became my best friend & fire brigade — now let's reunite our PUBG force!",
       fullNote: "Made it to your wedding from miles away as promised! Ved bhai is a gem of a person. Get settled, and then winner winner chicken dinner for Ved bhai & me, and veg paneer dinner for you!",
-      videoSrc: "videos/friend_7.mp4",
-      thumbnail: "videos/thumb_7.jpg"
+      videoSrc: "videos/friend_8.mp4",
+      thumbnail: "videos/thumb_8.jpg"
     }
   ]
 };
