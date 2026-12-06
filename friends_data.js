@@ -8,7 +8,7 @@ window.SURPRISE_CONFIG = {
   weddingDate: "03 December 2026",
   heroSubtitle: "From your favorite humans — every laugh, memory & blessing, wrapped in one keepsake.",
   highlightVideo: {
-    title: "The Highlight Reel — Your Friends, 1 Story",
+    title: "The Highlight Reel — Your Friends, One Story",
     subtitle: "Grab tissues first. Here are our favorite moments stitched together just for you.",
     src: "videos/highlight_tribute.mp4",
     poster: "assets/wedding_stage.jpg",
