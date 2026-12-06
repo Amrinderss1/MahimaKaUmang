@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <!-- Ambient Floating Petals Canvas -->
@@ -52,11 +52,11 @@
     <div class="top-bar-right">
       <div class="progress-pill" title="Letters watched">
         <span class="heart-dot">&#10084;&#65039;</span>
-        <span id="watched-counter">0 / 8 Letters Watched</span>
+        <span id="watched-counter">8 Video Letters Waiting</span>
       </div>
       <button id="music-toggle-btn" class="music-btn" type="button" aria-pressed="false" title="Toggle soft background melody">
         <span class="music-icon">&#9835;</span>
-        <span class="music-text">Soft Melody: Off</span>
+        <span class="music-text">Play Soft Melody</span>
       </button>
     </div>
   </header>
@@ -120,17 +120,9 @@
       <div class="cinema-scrapbook-card">
         <div class="washi-tape tape-top-center gold"></div>
         <div class="cinema-frame" id="highlight-player-wrap">
-          <video id="highlight-video" controls playsinline preload="metadata" poster="assets/couple_photo.jpg">
-            <source src="videos/highlight_tribute.mp4?v=4" type="video/mp4" />
+          <video id="highlight-video" controls playsinline preload="metadata" poster="assets/wedding_stage.jpg">
+            <source src="videos/highlight_tribute.mp4?v=9" type="video/mp4" />
           </video>
-          <div id="highlight-fallback" class="video-pending-overlay" hidden>
-            <div class="pending-badge">&#127909; Highlight Reel Slot Ready</div>
-            <h3>Waiting for the Friends' Clips!</h3>
-            <p>
-              Once the raw videos are added and compiled,
-              your edited tribute movie will play right here.
-            </p>
-          </div>
         </div>
         <div class="cinema-footer">
           <span class="handwritten-note">&#9998; Directed &amp; compiled with endless love by your squad</span>
@@ -151,6 +143,33 @@
 
       <div id="friends-grid" class="friends-grid">
         <!-- Populated dynamically from friends_data.js -->
+      </div>
+    </section>
+
+    <!-- DEDICATED SECTION FOR UMANG -->
+    <section class="umang-welcome-section">
+      <div class="umang-card">
+        <div class="washi-tape tape-top-center gold"></div>
+        <div class="umang-grid">
+          <div class="polaroid-frame umang-polaroid">
+            <div class="washi-tape tape-corner-left sage"></div>
+            <img src="assets/umang_spotlight.jpg?v=9" alt="Umang smiling with his dog" />
+            <p class="polaroid-caption">Welcome to the tribe, Ved bhai &#129346;</p>
+          </div>
+          <div class="umang-copy">
+            <p class="section-tag">A Special Chapter</p>
+            <h2 class="section-title umang-title">And Then Came Umang...</h2>
+            <p class="umang-text">
+              Welcome officially to the madness, <strong>Umang (Ved bhai)</strong>! You didn&rsquo;t just marry Mahima &mdash;
+              you inherited a loud, fiercely loyal, slightly dramatic crew of friends who will always have your back too.
+            </p>
+            <p class="umang-text">
+              Thank you for making her smile the way she does, for taking care of her heart, and for fitting right in
+              from day one. Consider this your permanent VIP pass to the squad!
+            </p>
+            <span class="umang-badge">&#128141; Officially One Of Us &bull; Captain Ved Bhai</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -286,6 +305,20 @@
         </div>
       </div>
     </section>
+
+    <!-- FINAL MESSAGE FROM THE ENTIRE SQUAD -->
+    <section class="squad-finale-section">
+      <div class="squad-finale-card">
+        <div class="washi-tape washi-top-left blush"></div>
+        <div class="washi-tape washi-top-right gold"></div>
+        <p class="section-tag">From All Of Us</p>
+        <blockquote class="squad-finale-quote">
+          &ldquo;Some friendships become memories, some become family. And some people are lucky enough to have both.
+          No matter where life takes us, you&rsquo;ll always have a little corner of our hearts.&rdquo;
+        </blockquote>
+        <p class="squad-finale-names">&mdash; Shruti, Khyati, Mayur, Harshit, Prayag, Vipin, Manish &amp; Amrinder &#10084;&#65039;</p>
+      </div>
+    </section>
   </main>
 
   <!-- FOOTER -->
@@ -293,6 +326,9 @@
     <img src="assets/monogram.png" alt="U & M" class="footer-monogram" />
     <p class="footer-names">Umang &amp; Mahima &bull; 03.12.2026</p>
     <p class="footer-small">Crafted as a wedding time capsule &bull; Forever yours</p>
+    <p class="easter-egg-ps">
+      PS: Mahima, if you&rsquo;re reading this again, it means we successfully annoyed you with our friendship. &#128514;&#10084;&#65039;
+    </p>
   </footer>
 
   <!-- ==================== VIDEO LETTER MODAL ==================== -->
@@ -302,18 +338,13 @@
       <button id="modal-close-btn" class="modal-close" type="button" aria-label="Close message">&times;</button>
 
       <div class="modal-header">
-        <span class="modal-letter-num" id="modal-letter-num">Letter #01</span>
-        <h2 id="modal-friend-name" class="modal-name">Friend Name</h2>
-        <p id="modal-friend-relation" class="modal-relation">Relation</p>
+        <span class="modal-letter-num" id="modal-letter-num"></span>
+        <h2 id="modal-friend-name" class="modal-name"></h2>
+        <p id="modal-friend-relation" class="modal-relation"></p>
       </div>
 
       <div class="modal-video-box">
         <video id="modal-video" controls playsinline></video>
-        <div id="modal-video-fallback" class="video-pending-overlay" hidden>
-          <div class="pending-badge">&#128249; Video Slot Ready</div>
-          <h3 id="modal-fallback-title">Clip Not Added Yet</h3>
-          <p id="modal-fallback-path">Place video at <code>videos/friend_1.mp4</code></p>
-        </div>
       </div>
 
       <div class="modal-note-box">
@@ -327,7 +358,7 @@
     </div>
   </div>
 
-  <script src="friends_data.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="friends_data.js?v=9"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

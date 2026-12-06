@@ -74,7 +74,7 @@
     clearInterval(musicTimer);
     musicBtn.classList.remove("is-playing");
     musicBtn.setAttribute("aria-pressed", "false");
-    musicText.textContent = "Soft Melody: Off";
+    musicText.textContent = "Play Soft Melody";
   }
 
   musicBtn.addEventListener("click", () => {
@@ -94,25 +94,7 @@
     spawnBurstPetals();
   });
 
-  // ==================== HIGHLIGHT VIDEO FALLBACK ====================
-  const highlightVideo = document.getElementById("highlight-video");
-  const highlightFallback = document.getElementById("highlight-fallback");
-
-  highlightVideo.addEventListener("play", () => {
-    if (isMusicPlaying) stopMusic();
-  });
-
-  const highlightSource = highlightVideo.querySelector("source");
-  if (highlightSource) {
-    highlightSource.addEventListener("error", () => {
-      highlightFallback.hidden = false;
-    });
-  }
-  highlightVideo.addEventListener("error", () => {
-    highlightFallback.hidden = false;
-  });
-
-  // Pause background melody whenever any keepsake/gallery video plays
+  // Pause background melody whenever any video plays
   document.querySelectorAll("video").forEach((vid) => {
     vid.addEventListener("play", () => {
       if (isMusicPlaying) stopMusic();
@@ -131,8 +113,15 @@
 
   function updateCounter() {
     const total = cfg.friends.length;
-    document.getElementById("watched-counter").textContent =
-      `${watchedSet.size} / ${total} Letters Watched`;
+    const count = watchedSet.size;
+    const el = document.getElementById("watched-counter");
+    if (count === 0) {
+      el.textContent = `${total} Video Letters Waiting`;
+    } else if (count >= total) {
+      el.textContent = `All ${total} Letters Watched!`;
+    } else {
+      el.textContent = `${count} of ${total} Letters Watched`;
+    }
   }
 
   function markWatched(friendId) {
@@ -145,7 +134,7 @@
     updateCounter();
   }
 
-  // ==================== RENDER 7 FRIEND CARDS ====================
+  // ==================== RENDER FRIEND CARDS ====================
   const grid = document.getElementById("friends-grid");
   cfg.friends.forEach((friend, index) => {
     const card = document.createElement("article");
@@ -179,15 +168,10 @@
   const modalBackdrop = document.getElementById("modal-backdrop");
   const modalCloseBtn = document.getElementById("modal-close-btn");
   const modalVideo = document.getElementById("modal-video");
-  const modalFallback = document.getElementById("modal-video-fallback");
   const modalPrevBtn = document.getElementById("modal-prev-btn");
   const modalNextBtn = document.getElementById("modal-next-btn");
 
   let activeIndex = 0;
-
-  modalVideo.addEventListener("error", () => {
-    modalFallback.hidden = false;
-  });
 
   modalVideo.addEventListener("play", () => {
     if (isMusicPlaying) stopMusic();
@@ -203,11 +187,7 @@
     document.getElementById("modal-friend-name").textContent = friend.name;
     document.getElementById("modal-friend-relation").textContent = `${friend.relation} • ${friend.duration}`;
     document.getElementById("modal-full-note").textContent = friend.fullNote;
-    document.getElementById("modal-fallback-title").textContent = `${friend.name}'s Video Slot Ready`;
-    document.getElementById("modal-fallback-path").innerHTML =
-      `Once you place their clip at <code>${friend.videoSrc}</code>, it will play right here.`;
 
-    modalFallback.hidden = true;
     modalVideo.pause();
     modalVideo.src = friend.videoSrc;
     modalVideo.poster = friend.thumbnail;
