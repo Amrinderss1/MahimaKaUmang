@@ -850,6 +850,14 @@ body {
   height: 270px;
 }
 
+.stage-bonus-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
+  justify-content: center;
+  gap: 26px;
+  margin-top: 28px;
+}
+
 .note-card {
   position: relative;
   background: #fffdf8;
