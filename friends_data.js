@@ -103,8 +103,8 @@ window.SURPRISE_CONFIG = {
       tilt: "1.7deg",
       quote: "Seen you from rock bottom to this smile with Umang — you finally got the one you deserved!",
       fullNote: "From TCS memes and Mukai Chowk masti to watching my bro become someone's bride — sorry I couldn't make the ceremony, dil se always here for you both!",
-      videoSrc: "videos/friend_7.mp4",
-      thumbnail: "videos/thumb_7.jpg"
+      videoSrc: "videos/friend_7.mp4?v=4",
+      thumbnail: "videos/thumb_7.jpg?v=4"
     },
     {
       id: "friend-8",
@@ -116,8 +116,8 @@ window.SURPRISE_CONFIG = {
       tilt: "-1.2deg",
       quote: "Started with a fight, became my best friend & fire brigade — now let's reunite our PUBG force!",
       fullNote: "Made it to your wedding from miles away as promised! Ved bhai is a gem of a person. Get settled, and then winner winner chicken dinner for Ved bhai & me, and veg paneer dinner for you!",
-      videoSrc: "videos/friend_8.mp4",
-      thumbnail: "videos/thumb_8.jpg"
+      videoSrc: "videos/friend_8.mp4?v=4",
+      thumbnail: "videos/thumb_8.jpg?v=4"
     }
   ]
 };
